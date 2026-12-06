@@ -1,0 +1,87 @@
+=== 7: count dll files === 
+3444
+=== 13: who listens on port 135 === 
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       556
+  TCP    [::]:135               [::]:0                 LISTENING       556
+=== 16: svchost with services === 
+
+Image Name                     PID Services                                    
+========================= ======== ============================================
+svchost.exe                    956 BrokerInfrastructure, DcomLaunch, PlugPlay, 
+                                   Power, SystemEventsBroker                   
+svchost.exe                    556 RpcEptMapper, RpcSs                         
+svchost.exe                    612 LSM                                         
+svchost.exe                   1140 BDESVC                                      
+svchost.exe                   1152 CryptSvc                                    
+svchost.exe                   1220 CoreMessagingRegistrar                      
+svchost.exe                   1228 lmhosts                                     
+svchost.exe                   1288 NcbService                                  
+svchost.exe                   1316 TimeBrokerSvc                               
+svchost.exe                   1344 AppIDSvc                                    
+svchost.exe                   1452 Schedule                                    
+svchost.exe                   1556 DispBrokerDesktopSvc                        
+svchost.exe                   1576 ProfSvc                                     
+svchost.exe                   1600 nsi                                         
+svchost.exe                   1700 UserManager                                 
+svchost.exe                   1708 netprofm                                    
+svchost.exe                   1992 Dnscache                                    
+svchost.exe                   2016 EventLog                                    
+svchost.exe                    720 SysMain                                     
+svchost.exe                   1824 EventSystem                                 
+svchost.exe                   2068 Themes                                      
+svchost.exe                   2112 Dhcp                                        
+svchost.exe                   2252 SENS                                        
+svchost.exe                   2292 AudioEndpointBuilder                        
+svchost.exe                   2300 WinHttpAutoProxySvc                         
+svchost.exe                   2320 FontCache                                   
+svchost.exe                   2436 Audiosrv                                    
+svchost.exe                   2484 TextInputManagementService                  
+svchost.exe                   2552 DusmSvc                                     
+svchost.exe                   2568 Wcmsvc                                      
+svchost.exe                   2692 ShellHWDetection                            
+svchost.exe                   2872 BFE, mpssvc                                 
+svchost.exe                   2896 LanmanWorkstation                           
+svchost.exe                   3040 StateRepository                             
+svchost.exe                   3052 DiagTrack                                   
+svchost.exe                   3064 DPS                                         
+svchost.exe                   2196 iphlpsvc                                    
+svchost.exe                   3036 LanmanServer                                
+svchost.exe                   3104 TrkWks                                      
+svchost.exe                   3124 WpnService                                  
+svchost.exe                   3156 Winmgmt                                     
+svchost.exe                   3688 camsvc                                      
+svchost.exe                   3848 WSAIFabricSvc                               
+svchost.exe                   2672 RmSvc                                       
+svchost.exe                   3080 CDPSvc                                      
+svchost.exe                   2260 DoSvc                                       
+svchost.exe                   1136 InventorySvc                                
+svchost.exe                   1880 PcaSvc                                      
+svchost.exe                   1584 StorSvc                                     
+svchost.exe                   3444 webthreatdefsvc                             
+svchost.exe                   2280 Appinfo                                     
+svchost.exe                   4168 CDPUserSvc_51466                            
+svchost.exe                   4248 webthreatdefusersvc_51466                   
+svchost.exe                   4332 WpnUserService_51466                        
+svchost.exe                   4396 TokenBroker                                 
+svchost.exe                   4960 cbdhsvc_51466                               
+svchost.exe                   3876 UdkUserSvc_51466                            
+svchost.exe                   6540 UsoSvc                                      
+svchost.exe                   6832 whesvc                                      
+svchost.exe                   6972 wscsvc                                      
+svchost.exe                   7404 SSDPSRV                                     
+svchost.exe                   5944 lfsvc                                       
+svchost.exe                   4692 WdiSystemHost                               
+svchost.exe                   7208 NPSMSvc_51466                               
+svchost.exe                   2588 InstallService                              
+=== 19: robocopy mirror === 
+
+ Log File : C:\dojo\robocopy.log
+=== 20: check protected system files === 
+C:\Windows\System32>sfc /verifyonly
+
+Beginning system scan.  This process will take some time.
+
+Beginning verification phase of system scan.
+Verification 100% complete.
+
+Windows Resource Protection did not find any integrity violations.
