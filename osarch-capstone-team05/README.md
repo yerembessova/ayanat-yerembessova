@@ -1,4 +1,4 @@
-# Tau Coffee - standard IT environment (team tau-lab)
+# Tenge Flow (fintech) 
 
 > **This is a SAMPLE (Variant 0) to show format and level. It is intentionally smaller than your project. Copying it scores 0.**
 
