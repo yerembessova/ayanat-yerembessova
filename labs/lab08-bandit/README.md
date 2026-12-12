@@ -7,8 +7,8 @@ Date:12/12/2026
 ##Levels
 |level|Command|Reasoning|
 | --- | --- | --- |
-|0 → 1|'cat readme'| The level page says the password is in a file called readme in the home folder; ls showed it.|
-|1 → 2|'cat ./-'|cat - reads standard input, so I gave a path starting with ./ to make "-" a file name.|
+|0 → 1|`cat readme`| The level page says the password is in a file called readme in the home folder; ls showed it.|
+|1 → 2|`cat ./-`|cat - reads standard input, so I gave a path starting with ./ to make "-" a file name.|
 |2 → 3||||
 |3 → 4||||
 |4 → 5||||
