@@ -1,24 +1,22 @@
 # Lab 8 — Bandit 0–12, and your first bash script
 
-Pair:                     Driver first half:
-Machine:
-Date:
+Pair:Ayanat + Anuarhan           Driver first half: Ayanat
+Machine:ubuntu
+Date:12/12/2026
 
-## What I did
-
-Steps, with commands in code blocks. Not prose about the steps.
-
-```
-<command>
-<output, trimmed>
-```
-
-## Result
-
-## What did not work the first time
-
-At least one thing. What I saw, what it turned out to be, what I did about it.
-
-## Evidence
-
-- [evidence/](evidence/) — one line per file on what it proves
+##Levels
+|level|Command|Reasoning|
+| --- | --- | --- |
+|0 → 1|'cat readme'| The level page says the password is in a file called readme in the home folder; ls showed it.|
+|1 → 2|'cat ./-'|cat - reads standard input, so I gave a path starting with ./ to make "-" a file name.|
+|2 → 3||||
+|3 → 4||||
+|4 → 5||||
+|5 → 6||||
+|6 → 7||||
+|7 → 8||||
+|8 → 9||||
+|9 → 10||||
+|10 → 11||||
+|11 → 12||||
+|12 → 13||||
