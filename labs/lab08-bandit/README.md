@@ -37,6 +37,6 @@ This script replaces all the repetitive manual `ssh banditN@bandit.labs.overthew
 At first, I tried to run `sudo apt install shellcheck` while still inside the remote `bandit0@bandit` SSH session, which failed with a permission error. That error taught me to pay attention to the terminal prompt (`bandit0@bandit` vs. `yan@lab01-yerembessova`) to distinguish between the remote game server and my local Ubuntu VM, so I exited the remote session (`exit`) and installed the package locally.
 
 ## Evidence
-- evidence/script-run-level-5.txt — the script connecting as bandit5
-- evidence/script-run-no-argument.txt — the refusal and its exit code
-- evidence/shellcheck-clean.txt — ShellCheck with no findings
+- [labs/lab08-bandit/evidence/script-run-level-5.txt](https://github.com/yerembessova/ayanat-yerembessova/blob/main/labs/lab08-bandit/evidence/script-run-level-5.txt) — the script connecting as bandit5
+- [evidence/script-run-no-argument.txt](https://github.com/yerembessova/ayanat-yerembessova/blob/main/labs/lab08-bandit/evidence/script-run-no-argument.txt) — the refusal and its exit code
+- [evidence/shellcheck-clean.txt](https://github.com/yerembessova/ayanat-yerembessova/blob/main/labs/lab08-bandit/evidence/shellcheck-clean.txt) — ShellCheck with no findings
