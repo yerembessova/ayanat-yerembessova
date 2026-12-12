@@ -20,3 +20,20 @@ Date:12/12/2026
 |10 → 11|`base64 -d data.txt`|We used base64 -d because data.txt stores the password in Base64 encoding and the -d flag decodes it back into readable plain text.|
 |11 → 12|`cat data.txt \| tr 'A-Za-z' 'N-ZA-Mn-za-m'`|The tr command is used to decode the ROT13-encrypted text inside data.txt by shifting every uppercase and lowercase letter 13 places forward in the alphabet to reveal the readable password.|
 |12 → 13|`zcat data8.bin` This is the final command, because I had to enter a whole lot of commands to get to the password.|we need to copy data.txt into a new directory under /tmp, convert the hexdump back into binary with xxd -r, and repeatedly check and unpack each layer until you get plain text.|
+
+## The script
+
+The `scripts/bandit.sh` script automates connecting to any OverTheWire Bandit level from 0 to 12 via SSH. It is called from the terminal by passing the target level number as a single argument (for example, `./scripts/bandit.sh 5`). 
+
+The script includes three validation checks before running SSH:
+1. **Argument count check (`[ "$#" -ne 1 ]`):** Ensures that exactly one argument is provided so the script does not run with missing or extra parameters.
+2. **Numeric format check (`[[ "$level" =~ ^[0-9]+$ ]]`):** Verifies that the input consists only of digits and prevents passing invalid strings or flags into the SSH command.
+3. **Level range check (`[ "$level" -lt 0 ] || [ "$level" -gt 12 ]`):** Restricts the input to the completed levels (0–12) so the script only attempts valid connections.
+
+This script replaces all the repetitive manual `ssh banditN@bandit.labs.overthewire.org -p 2220` commands used across levels 0–12 in the table above.
+
+## What did not work the first time
+
+At first, I tried to run `sudo apt install shellcheck` while still inside the remote `bandit0@bandit` SSH session, which failed with a permission error. That error taught me to pay attention to the terminal prompt (`bandit0@bandit` vs. `yan@lab01-yerembessova`) to distinguish between the remote game server and my local Ubuntu VM, so I exited the remote session (`exit`) and installed the package locally.
+
+## Evidence
