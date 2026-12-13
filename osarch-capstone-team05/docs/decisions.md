@@ -11,32 +11,19 @@
 * **cost:** 0 тг (внедрение ПО)
 
 ## Decision 2: Защита собранных логов от изменения или удаления
-* **considered:** фиксация КАЖДОГО изминения, отправка логов по почте или центральный файл на Linux с жесткими правами доступа, отправлять логи в реальном времени на выделенный сервер сбора 
-* **chose:** 
-* **why:** 
-* **cost:** 
+* **considered:** фиксация КАЖДОГО изменения, отправка логов по почте или центральный файл на Linux с жесткими правами доступа, отправлять логи в реальном времени на выделенный сервер сбора 
+* **chose:** фиксация каждого изменения и отправляется в логи, а логи отправляются на выделенный сервер
+* **why:** потому что так более эффективнее и безопастнее соединив два варианта
+* **cost:** 0 тг
 
-## Decision 3: 
-* **considered:** 
-* **chose:** 
-* **why:** 
-* **cost:**
+## Decision 3: Login events from the Windows and Linux nodes collected on one Linux node
+* **considered:** Оставить локальные системные часы как есть, синхронизировать вручную или настроить автоматический NTP с единым часовым поясом (например, UTC или Asia/Almaty)
+* **chose:** Оставить локальные системные часы как есть
+* **why:** потому что наши вм находятся в алматы и сейчас по всей стране идёт один часовой пояс
+* **cost:** 0 тг
 
-## Decision 4: 
-* **considered:** 
-* **chose:** 
-* **why:** 
-* **cost:** 
-
-
-* **Considered:** Standard NAT, Bridged Adapter, Host-Only Adapter, NAT Network.
-* **Chose:** Shared NAT Network (`10.0.2.0/24`).
-* **Why:** Standard NAT isolates VMs from each other; Bridged Adapter depends on unstable university/public Wi-Fi DHCP leases and firewall blocks; Host-Only lacks internet access for package installation. NAT Network provides stable internal IPs and internet access simultaneously.
-* **Cost:** 0 KZT (built-in hypervisor feature; minimal CPU/RAM overhead).
-
-## Decision 2: Node-to-Node Automation & Log Transport Protocol
-* **Considered:** Manual file sharing (SMB/USB), Custom Python TCP sockets, OpenSSH + Syslog/WinRM.
-* **Chose:** OpenSSH (for cross-node script execution/file transfer) and structured log forwarding over the internal network.
-* **Why:** OpenSSH is natively supported on both modern Ubuntu and Windows 11, eliminates the need to write custom socket servers, and provides encrypted authentication out of the box.
-* **Cost:** 0 KZT (open-source / native OS components).
-
+## Decision 4: a weekly inventory report produced automatically
+* **considered:** Ведение таблички вручную в Excel/Google Sheets, генерация текстовых .txt файлов разного формата, автоматический скрипт (PowerShell + Bash) который раз в неделю по планировщику опрашивает машины и склеивает данные в единый структурированный CSV-файл.
+* **chose:** автоматический скрипт
+* **why:** CSV легко открывается в Excel для менеджеров и аудиторов, весит копейки и исключает человеческий фактор при ручном вводе серийников/характеристик.
+* **cost:** 0 тг
