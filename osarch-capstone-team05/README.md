@@ -2,13 +2,11 @@
 
 ## Members
 
-* ###### Amangeldi Anuarhan
-* ###### Ashkeyev Kazhymurat
-* ###### Yerembessova Ayanat
+* ### Amangeldi Anuarhan
+* ### Ashkeyev Kazhymurat
+* ### Yerembessova Ayanat
 
-
-
-##### who does what
+## who does what
 
 Ayanat - Hardware Standard, Audit Gap Analysis \& Documentation
 
