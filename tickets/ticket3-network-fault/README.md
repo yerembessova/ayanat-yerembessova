@@ -1,7 +1,7 @@
 # Ticket 3 — The intern cannot see the shared folder
 
 ## 1. What was asked
-'The intern cannot open the shared folder and says the internet is broken. I checked on my machine and everything is fine. Both new computers have the problem. It was working on Friday. Please fix today, we have reporting.'
+"The intern cannot open the shared folder and says the internet is broken. I checked on my machine and everything is fine. Both new computers have the problem. It was working on Friday. Please fix today, we have reporting."
 
 ## 2. What was actually needed
 What the message tells you and what it gets wrong ("the internet is broken"),
