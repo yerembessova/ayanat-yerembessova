@@ -5,27 +5,16 @@
 
 
 | Command | Expected | Got | Concluded |
-
 | :--- | :--- | :--- | :--- |
-
 | `netsh interface show interface` | <adapter Connected> | <actual output> | <layer 1 result> |
-
 | `ipconfig /all` | <valid IP, mask, gateway, DNS> | <actual output; see `evidence/<file>.txt`> | <layer 2 result> |
-
 | `ping <gateway>` | <replies from gateway> | <actual output> | <layer 3 result> |
-
 | `route print` | <default route 0.0.0.0 via gateway> | <actual output> | <layer 4 result> |
-
 | `ping 8.8.8.8` | <replies from 8.8.8.8> | <actual output> | <layer 5 result> |
-
 | `nslookup google.com` | <resolved IP address> | <actual output> | <layer 6 result> |
-
 | `type C:\\Windows\\System32\\drivers\\etc\\hosts` | <no bad overrides> | <actual output> | <layer 7 result> |
-
 | `<temporary test command>` | <failing test now passes> | <actual output> | <confirmed root cause> |
-
 | `<permanent fix command>` | <setting saved persistently> | <actual output> | <fix applied> |
-
 | `<post-reboot verification>` | <all checks pass after reboot> | <actual output; see `evidence/windows-after-reboot.txt`> | <resolved permanently> |
 
 
