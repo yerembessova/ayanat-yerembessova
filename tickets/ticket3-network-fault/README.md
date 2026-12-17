@@ -1,20 +1,19 @@
-# Ticket 3 — Network fault diagnosis
+# Ticket 3 — The intern cannot see the shared folder
 
 ## 1. What was asked
-
-The request, quoted. Not paraphrased.
+'The intern cannot open the shared folder and says the internet is broken. I checked on my machine and everything is fine. Both new computers have the problem. It was working on Friday. Please fix today, we have reporting.'
 
 ## 2. What was actually needed
-
-What the request left out but the job requires. Where the request is wrong.
-What you would have asked the requester, and what you assumed instead.
-
-> This section carries 6 of the 20 marks and is the one most often left empty.
+What the message tells you and what it gets wrong ("the internet is broken"),
+what was missing, what you assumed.
 
 ## 3. What I did
+The path on each machine in a few sentences, links to both transcripts,
+the root cause of each fault, the fix, and the after-reboot check.
+Which shell made the fault easier to find — with a concrete reason.
 
 ## 4. Evidence
+Each file in evidence/ and what it proves.
 
 ## 5. What I would do differently
-
-At least one thing. "Nothing, it all went well" is not an answer.
+Specific: which dead end cost you time, and what you would check first next time.
