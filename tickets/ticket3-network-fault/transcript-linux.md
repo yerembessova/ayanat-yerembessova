@@ -6,7 +6,7 @@
 
 | Command | Expected | Got | Concluded |
 
-| --- | --- | --- | :--- |
+| --- | --- | --- | --- |
 
 | `ip link` | <adapter UP> | <actual output> | <layer 1 result> |
 
