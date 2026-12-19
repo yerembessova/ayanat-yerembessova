@@ -10,12 +10,9 @@
 | `ipconfig /all` | Valid IPv4 address, DHCP Enabled, IPv4 gateway | DHCP Enabled: No, Autoconfiguration IPv4 169.254.153.105 (APIPA), no IPv4 Default Gateway (only IPv6 fe80::2%6) | DHCP is disabled on Ethernet, so the machine has no valid IPv4 address or IPv4 gateway|
 | `ping <gateway>` | Reply from gateway |Reply from fe80::2%6: time<1ms (0% loss) | time<1ms (0% loss)	IPv6 link-local gateway responds, confirming the virtual cable works, but IPv4 connectivity is still missing |
 | `route print` | Default IPv4 route (0.0.0.0) pointing to the NAT gateway. |No 0.0.0.0 IPv4 default route; interface uses APIPA (169.254.153.105). IPv6 default route (::/0 via fe80::2) is present. | Confirmed missing IPv4 gateway and broken IPv4 addressing; L2 link and VirtualBox NAT router are healthy (proven by IPv6). |
-| `ping 8.8.8.8` | | |  |
-| `nslookup google.com` |  |  |  |
-| `type C:\\Windows\\System32\\drivers\\etc\\hosts` |  |  |  |
-| `<temporary test command>` |  |  |  |
-| `<permanent fix command>` |  |  |  |
-| `<post-reboot verification>` |  | |  |
-
-
+| `ping 8.8.8.8` | 4 replies from 8.8.8.8 (0% packet loss) | PING: transmit failed. General failure. (100% loss) | Confirmed IPv4 external routing is completely broken due to the missing default gateway |
+| `nslookup google.com` | Resolved IPv4/IPv6 addresses for google.com | DNS request timed out against IPv6 DNS server fd17:625c:f037:2::3 | DNS resolution is failing; IPv6 DNS forwarder is unresponsive and IPv4 DNS is unreachable |
+| `type C:\Windows\System32\drivers\etc\hosts` | Clean default file with only comments (`#`) | Only default comment lines; no custom host entries | Dead end: ruled out local hosts file tampering or manual overrides |
+| `ping <server>` | | | |
+| `netsh advfirewall show allprofiles` | | | |
 
