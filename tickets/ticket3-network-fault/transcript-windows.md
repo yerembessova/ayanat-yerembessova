@@ -7,7 +7,7 @@
 | Command | Expected | Got | Concluded |
 | :--- | :--- | :--- | :--- |
 | `netsh interface show interface` | Ethernet adapter Enabled and Connected | Admin State: Enabled ; State: Connected ; Type: Dedicated ; Interface Name: Ethernet| Layer 1 is fine; the network adapter is up |
-| `ipconfig /all` | <valid IP, mask, gateway, DNS> | <actual output; see `evidence/<file>.txt`> | <layer 2 result> |
+| `ipconfig /all` | Valid IPv4 address, DHCP Enabled, IPv4 gateway | DHCP Enabled: No, Autoconfiguration IPv4 169.254.153.105 (APIPA), no IPv4 Default Gateway (only IPv6 fe80::2%6) | <layer 2 result> |
 | `ping <gateway>` | <replies from gateway> | <actual output> | <layer 3 result> |
 | `route print` | <default route 0.0.0.0 via gateway> | <actual output> | <layer 4 result> |
 | `ping 8.8.8.8` | | Pinging 8.8.8.8 with 32 bytes of data: PING: transmit failed. General failure. PING: transmit failed. General failure. PING: transmit failed. General failure. PING: transmit failed. General failure. Ping statistics for 8.8.8.8: Packets: Sent = 4, Received = 0, Lost = 4 (100% loss), | error |
