@@ -6,7 +6,7 @@
 
 | Command | Expected | Got | Concluded |
 | :--- | :--- | :--- | :--- |
-| `netsh interface show interface` | Ethernet adapter Enabled and Connected | Admin State:Enabled ; State:Connected ; Type:Dedicated ; Interface Name:Ethernet| Layer 1 is fine; the network adapter is up |
+| `netsh interface show interface` | Ethernet adapter Enabled and Connected | Admin State: Enabled ; State: Connected ; Type: Dedicated ; Interface Name: Ethernet| Layer 1 is fine; the network adapter is up |
 | `ipconfig /all` | <valid IP, mask, gateway, DNS> | <actual output; see `evidence/<file>.txt`> | <layer 2 result> |
 | `ping <gateway>` | <replies from gateway> | <actual output> | <layer 3 result> |
 | `route print` | <default route 0.0.0.0 via gateway> | <actual output> | <layer 4 result> |
