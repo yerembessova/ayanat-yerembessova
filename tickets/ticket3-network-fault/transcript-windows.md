@@ -13,6 +13,6 @@
 | `ping 8.8.8.8` | 4 replies from 8.8.8.8 (0% packet loss) | PING: transmit failed. General failure. (100% loss) | Confirmed IPv4 external routing is completely broken due to the missing default gateway |
 | `nslookup google.com` | Resolved IPv4/IPv6 addresses for google.com | DNS request timed out against IPv6 DNS server fd17:625c:f037:2::3 | DNS resolution is failing; IPv6 DNS forwarder is unresponsive and IPv4 DNS is unreachable |
 | `type C:\Windows\System32\drivers\etc\hosts` | Clean default file with only comments (`#`) | Only default comment lines; no custom host entries | Dead end: ruled out local hosts file tampering or manual overrides |
-| `ping <server>` | | | |
-| `netsh advfirewall show allprofiles` | | | |
+| `net use` | List of mapped network drives (or empty list) | `There are no entries in the list.` | No pre-configured network shares exist on this machine. |
+| `netsh advfirewall show allprofiles` | Firewall enabled with `AllowOutbound` policy on all profiles | `State: ON`, `Firewall Policy: BlockInbound,AllowOutbound` across Domain, Private, and Public profiles | Windows Firewall is active and allows outbound traffic; it is not blocking internet connectivity. |
 
