@@ -1,9 +1,4 @@
-# windows - me
-
-\# Diagnostic Transcript — Windows 11 (`CMD`)
-
-
-
+#transcript for windows (CMD)
 | Command | Expected | Got | Concluded |
 | :--- | :--- | :--- | :--- |
 | `netsh interface show interface` | Ethernet adapter Enabled and Connected | Admin State: Enabled ; State: Connected ; Type: Dedicated ; Interface Name: Ethernet| Layer 1 is fine; the network adapter is up |
