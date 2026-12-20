@@ -12,4 +12,6 @@
 | `type C:\Windows\System32\drivers\etc\hosts` | Clean default file with only comments (`#`) | Only default comment lines; no custom host entries | Dead end: ruled out local hosts file tampering or manual overrides |
 | `net use` | List of mapped network drives (or empty list) | `There are no entries in the list.` | No pre-configured network shares exist on this machine. |
 | `netsh advfirewall show allprofiles` | Firewall enabled with `AllowOutbound` policy on all profiles | `State: ON`, `Firewall Policy: BlockInbound,AllowOutbound` across Domain, Private, and Public profiles | Windows Firewall is active and allows outbound traffic; it is not blocking internet connectivity. |
+|`netsh interface ip set address "Ethernet" dhcp`,`netsh interface ip set dns "Ethernet" dhcp`,`ipconfig /renew`|Persistent DHCP configuration saved for IP and DNS|Commands completed silently with exit code 0|Permanent fix applied to the Windows registry via netsh|
+|`shutdown /r /t 0` followed by `ipconfig /all`, `ping 8.8.8.8`, `nslookup google.com`|All network checks pass after a full reboot|*|everything is alright|
 
