@@ -1,0 +1,16 @@
+yan@lab01-yerembessova:~$ ip route
+default via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.4 metric 100
+8.8.4.4 via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.4 metric 100
+8.8.8.8 via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.4 metric 100
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.4 metric 100
+10.0.2.1 dev enp0s3 proto dhcp scope link src 10.0.2.4 metric 100
+yan@lab01-yerembessova:~$ ping -c 4 google.com
+PING google.com (142.251.14.102) 56(84) bytes of data.
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=1 ttl=64 time=92.8 ms
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=2 ttl=64 time=90.7 ms
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=3 ttl=64 time=89.8 ms
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=4 ttl=64 time=89.7 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 89.659/90.740/92.781/1.243 ms
