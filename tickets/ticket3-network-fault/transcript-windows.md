@@ -15,3 +15,5 @@
 |`netsh interface ip set address "Ethernet" dhcp`,`netsh interface ip set dns "Ethernet" dhcp`,`ipconfig /renew`|Persistent DHCP configuration saved for IP and DNS|Commands completed silently with exit code 0|Permanent fix applied to the Windows registry via netsh|
 |`shutdown /r /t 0` followed by `ipconfig /all`, `ping 8.8.8.8`, `nslookup google.com`|All network checks pass after a full reboot|[Valid IP 10.0.2.15, gateway 10.0.2.2, ping 8.8.8.8 0% loss, nslookup google.com resolved](https://github.com/yerembessova/ayanat-yerembessova/blob/main/tickets/ticket3-network-fault/evidence/win-after-reboot.txt)|everything is alright|
 
+# [Here is a link to the Windows output where I verify each command from step 1](https://github.com/yerembessova/ayanat-yerembessova/blob/main/tickets/ticket3-network-fault/evidence/windows-cmd.txt)
+
