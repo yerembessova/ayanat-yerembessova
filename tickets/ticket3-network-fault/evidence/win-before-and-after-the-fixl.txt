@@ -1,0 +1,136 @@
+C:\Windows\System32>ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-HMND1QT
+   Primary Dns Suffix  . . . . . . . :
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . :
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-6F-50-31
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:d7a1:7b9f:82da:c6d0(Preferred)
+   Temporary IPv6 Address. . . . . . : fd17:625c:f037:2:81e2:3a81:3d0f:52b2(Preferred)
+   Link-local IPv6 Address . . . . . : fe80::a8ce:7ba6:d2ac:a807%6(Preferred)
+   Autoconfiguration IPv4 Address. . : 169.254.153.105(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.0.0
+   Default Gateway . . . . . . . . . : fe80::2%6
+   DNS Servers . . . . . . . . . . . : fd17:625c:f037:2::3
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+C:\Windows\System32>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+PING: transmit failed. General failure.
+PING: transmit failed. General failure.
+PING: transmit failed. General failure.
+PING: transmit failed. General failure.
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 0, Lost = 4 (100% loss),
+
+C:\Windows\System32>nslookup google.com
+DNS request timed out.
+    timeout was 2 seconds.
+Server:  UnKnown
+Address:  fd17:625c:f037:2::3
+
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+DNS request timed out.
+    timeout was 2 seconds.
+*** Request to UnKnown timed-out
+
+C:\Windows\System32>netsh interface ip set address "Ethernet" dhcp
+
+
+C:\Windows\System32>netsh interface ip set dns "Ethernet" dhcp
+
+
+C:\Windows\System32>ipconfig /renew
+
+Windows IP Configuration
+
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : localdomain
+   IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:d7a1:7b9f:82da:c6d0
+   Temporary IPv6 Address. . . . . . : fd17:625c:f037:2:81e2:3a81:3d0f:52b2
+   Link-local IPv6 Address . . . . . : fe80::a8ce:7ba6:d2ac:a807%6
+   IPv4 Address. . . . . . . . . . . : 10.0.2.15
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : fe80::2%6
+                                       10.0.2.2
+
+C:\Windows\System32>ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-HMND1QT
+   Primary Dns Suffix  . . . . . . . :
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : localdomain
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-6F-50-31
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:d7a1:7b9f:82da:c6d0(Preferred)
+   Temporary IPv6 Address. . . . . . : fd17:625c:f037:2:81e2:3a81:3d0f:52b2(Preferred)
+   Link-local IPv6 Address . . . . . : fe80::a8ce:7ba6:d2ac:a807%6(Preferred)
+   IPv4 Address. . . . . . . . . . . : 10.0.2.15(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, December 20, 2026 3:16:36 PM
+   Lease Expires . . . . . . . . . . : Monday, December 21, 2026 3:16:51 PM
+   Default Gateway . . . . . . . . . : fe80::2%6
+                                       10.0.2.2
+   DHCP Server . . . . . . . . . . . : 10.0.2.2
+   DNS Servers . . . . . . . . . . . : 8.8.8.8
+                                       8.8.4.4
+                                       fd17:625c:f037:2::3
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+C:\Windows\System32>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=87ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=87ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=86ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=85ms TTL=128
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 85ms, Maximum = 87ms, Average = 86ms
+
+C:\Windows\System32>nslookup google.com
+Server:  dns.google
+Address:  8.8.8.8
+
+Non-authoritative answer:
+Name:    google.com
+Addresses:  2a00:1450:4001:c21::8b
+          2a00:1450:4001:c21::65
+          2a00:1450:4001:c21::8a
+          2a00:1450:4001:c21::66
+          142.251.20.113
+          142.251.20.100
+          142.251.20.139
+          142.251.20.101
+          142.251.20.102
+          142.251.20.138
