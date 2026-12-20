@@ -1,0 +1,34 @@
+yan@lab01-yerembessova:~$ ip route
+8.8.4.4 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+8.8.8.8 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100
+yan@lab01-yerembessova:~$ ping -c 4 10.0.2.2
+PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=64 time=0.341 ms
+64 bytes from 10.0.2.2: icmp_seq=2 ttl=64 time=0.425 ms
+64 bytes from 10.0.2.2: icmp_seq=3 ttl=64 time=0.562 ms
+64 bytes from 10.0.2.2: icmp_seq=4 ttl=64 time=0.423 ms
+
+--- 10.0.2.2 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3072ms
+rtt min/avg/max/mdev = 0.341/0.437/0.562/0.079 ms
+yan@lab01-yerembessova:~$ ping -c 4 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=86.8 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=88.1 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=86.7 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=64 time=86.8 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 86.702/87.103/88.129/0.593 ms
+yan@lab01-yerembessova:~$ ping -c 4 google.com
+PING google.com (2a00:1450:4001:c15::66) 56 data bytes
+From _gateway (fe80::2%enp0s3) icmp_seq=1 Destination unreachable: No route
+From _gateway (fe80::2%enp0s3) icmp_seq=2 Destination unreachable: No route
+From _gateway (fe80::2%enp0s3) icmp_seq=3 Destination unreachable: No route
+From _gateway (fe80::2%enp0s3) icmp_seq=4 Destination unreachable: No route
+
+--- google.com ping statistics ---
+4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3056ms
