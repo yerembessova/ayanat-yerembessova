@@ -1,4 +1,4 @@
-# Windows VM - Ayanat
+# Windows - Ayanat
 
 # transcript for windows (CMD)
 | Command | Expected | Got | Concluded |
