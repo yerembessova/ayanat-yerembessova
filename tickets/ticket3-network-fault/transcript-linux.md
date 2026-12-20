@@ -1,6 +1,5 @@
-# Linux - Anuar
 
-\# Diagnostic Transcript — Linux (`Bash`)
+# Diagnostic Transcript — Linux (`Bash`)
 
 | Command                   | Expected result              | Actual result                       | Explanation                                                  |
 | ------------------------- | ---------------------------- | ----------------------------------- | ------------------------------------------------------------ |
