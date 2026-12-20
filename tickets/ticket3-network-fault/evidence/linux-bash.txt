@@ -1,0 +1,207 @@
+yan@lab01-yerembessova:~$ ip link
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP mode DEFAULT group default qlen 1000
+    link/ether 08:00:27:2e:c3:b5 brd ff:ff:ff:ff:ff:ff
+    altname enx0800272ec3b5
+yan@lab01-yerembessova:~$ ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute
+       valid_lft forever preferred_lft forever
+2: enp0s3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 08:00:27:2e:c3:b5 brd ff:ff:ff:ff:ff:ff
+    altname enx0800272ec3b5
+    inet 10.0.2.15/24 metric 100 brd 10.0.2.255 scope global dynamic enp0s3
+       valid_lft 81001sec preferred_lft 81001sec
+    inet6 fd17:625c:f037:2:a00:27ff:fe2e:c3b5/64 scope global dynamic mngtmpaddr noprefixroute
+       valid_lft 86041sec preferred_lft 14041sec
+    inet6 fe80::a00:27ff:fe2e:c3b5/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
+yan@lab01-yerembessova:~$ ping -c 4 10.0.2.2
+PING 10.0.2.2 (10.0.2.2) 56(84) bytes of data.
+64 bytes from 10.0.2.2: icmp_seq=1 ttl=64 time=0.395 ms
+64 bytes from 10.0.2.2: icmp_seq=2 ttl=64 time=0.400 ms
+64 bytes from 10.0.2.2: icmp_seq=3 ttl=64 time=0.408 ms
+64 bytes from 10.0.2.2: icmp_seq=4 ttl=64 time=0.566 ms
+
+--- 10.0.2.2 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3568ms
+rtt min/avg/max/mdev = 0.395/0.442/0.566/0.071 ms
+yan@lab01-yerembessova:~$ ip neigh
+10.0.2.2 dev enp0s3 lladdr 52:54:00:12:35:00 REACHABLE
+fe80::2 dev enp0s3 lladdr 52:54:00:12:35:00 router STALE
+fd17:625c:f037:2::2 dev enp0s3 lladdr 52:54:00:12:35:00 router STALE
+yan@lab01-yerembessova:~$ ip route
+8.8.4.4 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+8.8.8.8 via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100
+yan@lab01-yerembessova:~$ tracepath 8.8.8.8
+ 1?: [LOCALHOST]                      pmtu 1500
+ 1:  10.0.2.2                                              6.227ms
+ 1:  10.0.2.2                                              0.440ms
+ 2:  no reply
+ 3:  no reply
+ 4:  no reply
+ 5:  no reply
+ 6:  no reply
+ 7:  no reply
+ 8:  no reply
+ 9:  no reply
+10:  no reply
+11:  no reply
+12:  no reply
+13:  no reply
+14:  no reply
+15:  no reply
+16:  no reply
+17:  no reply
+18:  no reply
+19:  no reply
+20:  no reply
+21:  no reply
+22:  no reply
+23:  no reply
+24:  no reply
+25:  no reply
+26:  no reply
+27:  no reply
+28:  no reply
+29:  no reply
+30:  no reply
+     Too many hops: pmtu 1500
+     Resume: pmtu 1500
+yan@lab01-yerembessova:~$ ping -c 4 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=64 time=316 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=64 time=132 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=64 time=156 ms
+64 bytes from 8.8.8.8: icmp_seq=4 ttl=64 time=226 ms
+
+--- 8.8.8.8 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3058ms
+rtt min/avg/max/mdev = 132.397/207.775/316.063/71.372 ms
+yan@lab01-yerembessova:~$ resolvectl status
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (enp0s3)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 8.8.8.8
+       DNS Servers: 8.8.8.8 8.8.4.4 fd17:625c:f037:2::3
+     Default Route: yes
+yan@lab01-yerembessova:~$ cat /etc/resolv.conf
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+yan@lab01-yerembessova:~$ getent hosts google.com
+2a00:1450:4001:c21::71 google.com
+2a00:1450:4001:c21::65 google.com
+2a00:1450:4001:c21::8a google.com
+2a00:1450:4001:c21::8b google.com
+yan@lab01-yerembessova:~$ cat /etc/hosts
+127.0.0.1 localhost
+127.0.1.1 lab01-yerembessova
+
+# The following lines are desirable for IPv6 capable hosts
+::1     ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+yan@lab01-yerembessova:~$ ping -c 4 10.0.2.4
+PING 10.0.2.4 (10.0.2.4) 56(84) bytes of data.
+From 10.0.2.15 icmp_seq=1 Destination Host Unreachable
+From 10.0.2.15 icmp_seq=2 Destination Host Unreachable
+From 10.0.2.15 icmp_seq=3 Destination Host Unreachable
+From 10.0.2.15 icmp_seq=4 Destination Host Unreachable
+
+--- 10.0.2.4 ping statistics ---
+4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3347ms
+pipe 3
+yan@lab01-yerembessova:~$ smbclient -L //10.0.2.4 -N
+Command 'smbclient' not found, but can be installed with:
+sudo apt install smbclient
+yan@lab01-yerembessova:~$ sudo ufw status
+[sudo: authenticate] Password:
+Status: inactive
+yan@lab01-yerembessova:~$ ss -tulpn
+Netid      State       Recv-Q      Send-Q              Local Address:Port           Peer Address:Port      Process
+udp        UNCONN      0           0                      127.0.0.54:53                  0.0.0.0:*
+udp        UNCONN      0           0                   127.0.0.53%lo:53                  0.0.0.0:*
+udp        UNCONN      0           0                10.0.2.15%enp0s3:68                  0.0.0.0:*
+udp        UNCONN      0           0                       127.0.0.1:323                 0.0.0.0:*
+udp        UNCONN      0           0                           [::1]:323                    [::]:*
+tcp        LISTEN      0           4096                127.0.0.53%lo:53                  0.0.0.0:*
+tcp        LISTEN      0           4096                   127.0.0.54:53                  0.0.0.0:*
+tcp        LISTEN      0           4096                      0.0.0.0:22                  0.0.0.0:*
+tcp        LISTEN      0           4096                         [::]:22                     [::]:*
+
+yan@lab01-yerembessova:~$ sudo ip route replace default via 10.0.2.1 dev enp0s3
+yan@lab01-yerembessova:~$ ping -c 4 google.com
+PING google.com (142.251.127.139) 56(84) bytes of data.
+64 bytes from lcfrai-in-f139.1e100.net (142.251.127.139): icmp_seq=1 ttl=64 time=92.1 ms
+64 bytes from lcfrai-in-f139.1e100.net (142.251.127.139): icmp_seq=2 ttl=64 time=90.0 ms
+64 bytes from lcfrai-in-f139.1e100.net (142.251.127.139): icmp_seq=3 ttl=64 time=91.1 ms
+64 bytes from lcfrai-in-f139.1e100.net (142.251.127.139): icmp_seq=4 ttl=64 time=88.4 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3241ms
+rtt min/avg/max/mdev = 88.404/90.423/92.142/1.389 ms
+yan@lab01-yerembessova:~$ sudo cat /etc/netplan/*.yaml
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true
+      dhcp4-overrides:
+        use-routes: false
+yan@lab01-yerembessova:~$ ls /etc/netplan/
+00-installer-config.yaml
+yan@lab01-yerembessova:~$ sudo nano /etc/netplan/00-installer-config.yaml
+yan@lab01-yerembessova:~$ sudo netplan apply
+yan@lab01-yerembessova:~$ sudo reboot
+
+yan@lab01-yerembessova:~$ ip route
+default via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.4 metric 100
+8.8.4.4 via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.4 metric 100
+8.8.8.8 via 10.0.2.1 dev enp0s3 proto dhcp src 10.0.2.4 metric 100
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.4 metric 100
+10.0.2.1 dev enp0s3 proto dhcp scope link src 10.0.2.4 metric 100
+yan@lab01-yerembessova:~$ ping -c 4 google.com
+PING google.com (142.251.14.102) 56(84) bytes of data.
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=1 ttl=64 time=92.8 ms
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=2 ttl=64 time=90.7 ms
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=3 ttl=64 time=89.8 ms
+64 bytes from pm-in-f102.1e100.net (142.251.14.102): icmp_seq=4 ttl=64 time=89.7 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 89.659/90.740/92.781/1.243 m
+
+
