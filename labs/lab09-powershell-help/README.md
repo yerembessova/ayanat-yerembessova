@@ -51,16 +51,22 @@ Date:23/12/2026
 **Answer:** The cmdlet to change it is Set-ExecutionPolicy, and the parameter value to change it only for your user is -Scope CurrentUser
 **Path:** `Get-Command *ExecutionPolicy*` -> `Get-Help Get-ExecutionPolicy -Examples` -> `Get-Help Set-ExecutionPolicy -Parameter Scope`
 
-#for step 4:
+# Three of them in CMD:
 * **Q1**
-	* CMD Command: sc stop <ServiceName> (or net stop <ServiceName>).
-	• Help used: help -> sc /? -> sc stop /?
-	• What could not be found: Unlike PowerShell's -Force, sc stop has no single flag in sc stop /? to force-stop a service when other services depend on it (you have to manually stop dependent services first or use net stop).
+	* Command: `sc stop <ServiceName`> 
+	* Help used: `help` -> `sc /?` -> `sc stop /?`
+	* What could not be found: sc stop has no single flag in sc stop /? to force-stop a service when other services depend on it 
 * **Q2**
-	• CMD Command: dir /s
-	• Help used: help -> help dir (or dir /?)
-	• Finding: Found directly in dir /? (/S Displays files in specified directory and all subdirectories.).
+	* Command: `dir /s`
+	* Help used: `help` -> `help dir`
+	* Finding: Found directly in dir /? 
 * **Q3**
-	• CMD Command: dir /a:h (or dir /ah)
-	• Help used: dir /?
-	• Finding: Found under /A attributes in dir /? (H  Hidden files).
+	* Command: `dir /ah`
+	* Help used: `dir /?`
+	* Finding: Found under /A attributes in dir /? (H  Hidden files).
+
+# The closing paragraph:
+The CMD help system felt noticeably harder and less consistent than PowerShell’s. When I did not know a command's name in PowerShell, I could search predictably using Get-Command with wildcards, -Verb, or -Noun. In contrast, CMD’s help command only lists basic built-in tools and hides external utilities like sc until you already know what they are called.
+CMD tools also lack a standard way to pull up documentation—some accept help <command>, whereas others like sc require /? and scatter details across subcommands such as sc stop /?. Another major difference is inspecting command output: CMD returns plain walls of text, while PowerShell lets me pipe results directly to Get-Member to view exact object types and property names like WorkingSet64. Finally, PowerShell’s -Examples and -Parameter flags made it much faster to check specific details—like wildcard support in Get-Process—without sifting through unrelated documentation. Ultimately, CMD forced me to guess command names and read through raw text blocks, whereas PowerShell offered a cohesive discovery workflow.
+
+
