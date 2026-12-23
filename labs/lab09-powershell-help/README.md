@@ -52,15 +52,15 @@ Date:23/12/2026
 **Path:** `Get-Command *ExecutionPolicy*` -> `Get-Help Get-ExecutionPolicy -Examples` -> `Get-Help Set-ExecutionPolicy -Parameter Scope`
 
 #for step 4:
-• Q1 (Stop a service):
-	• CMD Command: sc stop <ServiceName> (or net stop <ServiceName>).
+* **Q1**
+	* CMD Command: sc stop <ServiceName> (or net stop <ServiceName>).
 	• Help used: help -> sc /? -> sc stop /?
 	• What could not be found: Unlike PowerShell's -Force, sc stop has no single flag in sc stop /? to force-stop a service when other services depend on it (you have to manually stop dependent services first or use net stop).
-• Q2 (List folder contents recursively):
+* **Q2**
 	• CMD Command: dir /s
 	• Help used: help -> help dir (or dir /?)
 	• Finding: Found directly in dir /? (/S Displays files in specified directory and all subdirectories.).
-• Q3 (Show hidden files):
+* **Q3**
 	• CMD Command: dir /a:h (or dir /ah)
 	• Help used: dir /?
 	• Finding: Found under /A attributes in dir /? (H  Hidden files).
