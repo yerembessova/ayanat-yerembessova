@@ -1,6 +1,5 @@
 # Lab 9 — The help-system scavenger hunt
 
-Pair:Ayanat + Anuarhan Driver first half:Ayanat
 Machine:VM Windows 11
 Date:23/12/2026
 
