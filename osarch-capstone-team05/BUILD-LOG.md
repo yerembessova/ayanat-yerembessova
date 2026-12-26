@@ -12,7 +12,6 @@
 | 15 | | Timur |  |  |
 | 15 | | Timur | | |
 
-**Totals:** Aruzhan 27 h, Timur 26 h, Dana 27 h.
+**Totals:** Aruzhan - h, Timur - h, Dana - h.
 
-What went wrong: in week 13 the first `new-tau-user.sh` failed on the second run because
-`groupadd` errors when the group exists. Found during review, fixed in `6a9d3c5`.
+what went wrong:
