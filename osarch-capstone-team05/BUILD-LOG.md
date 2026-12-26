@@ -3,14 +3,13 @@
 |------|-------|-----|------|-------------|-------|
 | 12 | Dec 13 | Ayanat |  |  |  |
 | 12 | | Anuarhan | | |
-| 12 | | Aruzhan | | |
-| 14 | dec 26-27 | Aruzhan |  | |  |
-| 14 | | Timur |  |  |  |
-| 14 | | Dana |  | 4 |
-| 14 | | Aruzhan | | |
-| 15 |idk | Dana |  |  |
-| 15 | | Timur |  |  |
-| 15 | | Timur | | |
+| 12 | | Kazhymurat | | |
+| 14 | dec 26-27 | Ayanat |  | |  |
+| 14 | | Anuarhan |  |  |  |
+| 14 | | Kazhymurat |  | |
+| 15 |idk | Ayanat |  |  |
+| 15 | | Anuarhan |  |  |
+| 15 | | Kazhymurat | | |
 
 **Totals:** Aruzhan - h, Timur - h, Dana - h.
 
